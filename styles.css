@@ -1,0 +1,127 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --backgroundC: #151515;
+    --fontC: #faebd7;
+    --backgroundCR: #FAEBD7;
+    --fontCode: #21471F;
+    --fontCR: #151515;
+    --borderC: #FAEBD7;
+    --codeBackC: #FAEBD7;
+}
+
+main h1 {
+    display: none;
+}
+
+body {
+    width: 90%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-areas: 'aside main main main';
+    font-family: Geneva, Verdana, sans-serif;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: var(--backgroundC);
+    color: var(--fontC);
+}
+
+#navbar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.nav-link {
+    text-decoration-line: none;
+    color: var(--fontC);
+    display: block;
+    padding: 10px 10px 10px 20px; 
+}
+
+#navbar .nav-link:hover,
+#navbar li:hover {
+    background-color: var(--backgroundCR);
+    color: var(--fontCR);
+}
+
+aside, main {
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+aside {
+    grid-area: aside;
+}
+
+h1 {
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    padding: 0 5px;
+    text-align: center;
+}
+
+h2 {
+    padding-left: 10px;
+}
+
+hr {
+    color: var(--borderC);
+    margin: 0;
+}
+
+main {
+    border-left: 2px solid var(--borderC);
+    padding: 60px 20px 20px;
+    grid-area: main;
+}
+
+main li {
+    padding: 10px 0;
+}
+
+.code {
+    background-color: var(--codeBackC);
+    border-radius: 10px;
+    padding: 10px 20px 10px;
+    margin: 10px;
+    color: var(--fontCode);
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 600;
+}
+
+.tab {
+    padding-left: 15px;
+}
+
+p {
+    padding-left: 20px;
+    text-align: justify;
+}
+
+.first::first-letter {
+    font-size: 1.5rem;
+    padding-left: 15px;
+}
+
+@media (max-width: 1000px) {
+    body {
+        grid-template-areas: 'main';
+    }
+
+    aside {
+        display: none;
+    }
+
+    main {
+        border-left: none;
+    }
+
+    main h1 {
+        display: block;
+    }
+}
